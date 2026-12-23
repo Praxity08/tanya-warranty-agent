@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talk to Tanya</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23123c3a'/%3E%3Cpath d='M9 13v6M14 9v14M19 12v8M24 14v4' stroke='%23ffb238' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@100..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--soft:#4A4A4A;--line:#111111;--rule:#D9D9D9;--panel:#111111;--pale:#E3E3E3;--red:#C8102E;--bar:#C8102E}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.45 "Anek Latin",system-ui,sans-serif}
+h1,h2,p,ol,ul,dl,dd{margin:0;padding:0}
+.page{max-width:1360px;margin:0 auto;padding:36px 48px 32px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;grid-template-areas:"head panel" "details panel";gap:22px 64px}
+.head{grid-area:head}
+h1{font-size:clamp(34px,4.3vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.head p{margin-top:16px;max-width:54ch;color:var(--soft)}
+.head .demo{margin-top:14px;font-size:22px;line-height:1.3;font-weight:700;color:var(--ink)}
+.head .demo+p{margin-top:8px}
+
+/* Call panel */
+.panel{grid-area:panel;display:flex;flex-direction:column;height:clamp(520px,calc(100vh - 100px),680px);padding:32px 36px;background:var(--panel);color:#fff;border-radius:20px}
+.who{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.name{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em}
+#state{margin-top:6px;font-size:20px;line-height:1.3;color:var(--pale)}
+#time{font-size:44px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:center;gap:12px;height:88px;margin:20px 0}
+.bars i{display:block;flex:0 0 12px;height:10px;border-radius:6px;background:var(--bar)}
+.actions{display:flex;gap:12px}
+button{min-height:64px;padding:0 28px;border:2px solid transparent;border-radius:14px;font:700 22px/1 "Anek Latin",system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+#call{flex:1 1 auto;background:var(--red);color:#fff;font-size:26px}
+#call:hover{background:#DB1A3A}
+#call.live{background:#fff;color:#111111}
+#call.live:hover{background:var(--pale)}
+#call:disabled{background:#3A3A3A;color:#fff;cursor:wait}
+#mute:not([hidden]){flex:0 0 132px;background:transparent;color:#fff;border-color:#fff}
+#mute:hover{background:#2B2B2B}
+#msg{margin-top:14px;font-size:18px;line-height:1.4;font-weight:600}
+#msg:empty{display:none}
+#log{flex:1 1 0;min-height:0;margin-top:0;overflow-y:auto;list-style:none;border-top:1px solid #6B6B6B}
+#log:empty{display:none}
+.panel:has(#log:empty) .bars{flex:1 1 auto;justify-content:center;gap:20px}
+.panel:has(#log:empty) .bars i{flex-basis:16px;min-height:16px;border-radius:8px}
+#log{margin-bottom:20px}
+#log:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#log li{padding:12px 0;font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+#log li+li{border-top:1px solid #3A3A3A}
+#log li b{display:block;font-size:16px;line-height:1.4}
+#log li.assistant b{color:#fff}
+#log li.user{padding-left:40px}
+#log li.user b{color:var(--pale)}
+
+/* Test details */
+.details{grid-area:details;align-self:start;background:#fff;border:3px solid var(--red);border-radius:20px;padding:16px 26px 18px}
+h2{font-size:22px;line-height:1.3;font-weight:700}
+.details h2{padding-bottom:10px;border-bottom:2px solid var(--line)}
+.pair{display:flex;flex-direction:column}
+.pair div{padding:8px 0 4px}
+.pair div+div{border-top:1px solid var(--rule)}
+dt{font-size:18px;color:var(--soft)}
+dd{color:var(--red);font-weight:800;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(44px,4.6vw,64px)}
+.hint{margin-top:4px;color:var(--soft)}
+
+/* What to try */
+.try{margin-top:44px;padding:32px 36px 36px;background:var(--red);color:#fff;border-radius:20px}
+.try h2{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.try ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:16px;list-style:none;counter-reset:n}
+.try li{counter-increment:n;padding-top:18px;border-top:2px solid #fff}
+.try li b{display:block;font-size:21px;line-height:1.25;margin-bottom:6px}
+.try li b::before{content:counter(n);display:block;font-size:44px;line-height:1;font-weight:800;margin-bottom:10px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:16px;color:var(--soft)}
+
+@media (max-width:1199px) and (min-width:800px){.page{padding:28px 32px}.main{column-gap:40px}.try ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:799px){
+ .page{padding:20px 20px 24px}
+ .main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head" "panel" "details";row-gap:20px}
+ body{font-size:17px}
+ .head p{margin-top:10px;line-height:1.4}
+ .head .demo{margin-top:10px;font-size:18px}
+ .head .demo+p{margin-top:6px}
+ .panel{height:auto;padding:20px;border-radius:16px}
+ .name,#time{font-size:34px}
+ #state{font-size:18px}
+ .bars{margin:10px 0;gap:10px}
+ #log{order:1;flex:none;max-height:max(170px,calc(100svh - 636px));margin:16px 0 0}
+ .panel:has(#log:empty) .bars{flex:none}
+ #log li{font-size:18px}
+ #log li.user{padding-left:24px}
+ #mute:not([hidden]){flex-basis:112px;padding:0 12px}
+ dd{font-size:clamp(40px,12.6vw,56px)}
+ .try{margin-top:28px;padding:24px 20px 28px;border-radius:16px}
+ .try ol{grid-template-columns:minmax(0,1fr);gap:24px}
+ .details{padding:16px 20px 18px;border-radius:16px}
+ /* During a call the details stay pinned to the bottom of the screen */
+ .main:has(#call.live) .details{position:sticky;bottom:0;align-self:end;margin:0 -20px;padding:8px 20px 14px;border:0;border-radius:0;background:var(--red)}
+ .main:has(#call.live) :is(dt,dd){color:#fff}
+ .main:has(#call.live) .details :is(h2,.hint){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .main:has(#call.live) .pair{flex-direction:row;justify-content:space-between;gap:16px}
+ .main:has(#call.live) .pair div{padding:0;border:0}
+ .main:has(#call.live) dt{font-size:16px}
+ .main:has(#call.live) dd{font-size:clamp(28px,8.4vw,36px)}
+}
+@media (prefers-reduced-motion:no-preference){.bars i{transition:height .12s ease-out}}
+@media (prefers-reduced-motion:reduce){.bars i{height:10px!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<main class="main">
+<header class="head">
+<h1>Talk to Tanya about a faulty product</h1>
+<p class="demo">A student demo of warranty support</p>
+<p>Tanya is an AI voice agent that checks a warranty and books a replacement pickup in one call. Press the button, allow your microphone, and speak as a customer would.</p>
+</header>
+<section class="panel" aria-label="Call with Tanya">
+<div class="who"><div><div class="name">Tanya</div><div id="state" role="status">Ready to take your call</div></div><div id="time">0:00</div></div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<ul id="log" tabindex="0" aria-label="Live transcript" aria-live="polite"></ul>
+<div class="actions"><button id="call" type="button">Start call</button><button id="mute" type="button" hidden>Mute</button></div>
+<p id="msg" role="alert"></p>
+</section>
+<section class="details" aria-labelledby="d">
+<h2 id="d">Use these test details</h2>
+<dl class="pair"><div><dt>Mobile number</dt><dd>92000 00301</dd></div><div><dt>Pincode</dt><dd>560102</dd></div></dl>
+<p class="hint">Say the digits one at a time. This is a made-up customer.</p>
+</section>
+</main>
+<section class="try" aria-labelledby="t">
+<h2 id="t">What to try</h2>
+<ol>
+<li><b>Book a replacement</b>“My Airdopes have no sound.” They were not wet or dropped. Choose Thursday morning.</li>
+<li><b>Ask about an expired warranty</b>“My Stone 352 speaker does not charge.”</li>
+<li><b>Hesitate at the end</b>When she asks to book, say “Let me think.” She should not book it.</li>
+<li><b>Give the wrong pincode</b>Say 110001. She should ask again and share no order details.</li>
+</ol>
+</section>
+<footer>Case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by boAt. Calls are recorded and transcribed for testing, so please don't share real personal details.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@bolna/web-call@3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+const AGENT="e91831d0-bec3-4369-b7c9-e0ac15f0b7e6";
+const $=id=>document.getElementById(id),bars=[...document.querySelectorAll(".bars i")];
+let call=null,live=false,timer=null,t0=0;
+const TEXT={mint_failed:"The call could not start. Please try again in a moment.",at_capacity:"The line is busy or today's call limit is reached. Please try again shortly.",microphone_denied:"Your microphone is blocked. Allow it in your browser's address bar, then start again.",connect_failed:"Could not connect. Check your internet connection, then start again.",call_rejected:"The call was declined. Please try again.",autoplay_blocked:"Your browser blocked the sound. Press Start call again."};
+const level=v=>bars.forEach((b,i)=>b.style.height=10+Math.min(1,v*2.2)*78*(1-Math.abs(i-4)/6)+"px");
+function reset(state){live=false;clearInterval(timer);level(0);$("call").textContent="Start call";$("call").className="";$("call").disabled=false;$("mute").hidden=true;$("mute").textContent="Mute";$("state").textContent=state}
+function draw(){const l=$("log");l.replaceChildren(...call.getTranscript().map(x=>{const li=document.createElement("li");li.className=x.role;const b=document.createElement("b");b.textContent=x.role==="user"?"You":"Tanya";li.append(b,x.text);return li}));l.scrollTop=l.scrollHeight}
+async function ready(){
+  const r=await fetch("/api/config");
+  if(!r.ok)throw{code:"setup"};
+  const {publicKey}=await r.json();
+  const c=new BolnaWebCall({publicKey,agentId:AGENT,transcript:"final"});
+  c.on("call-start",()=>{live=true;t0=Date.now();$("state").textContent="On the call";$("call").textContent="End call";$("call").className="live";$("call").disabled=false;$("mute").hidden=false;timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("time").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500)});
+  c.on("call-end",()=>reset("Call ended"));
+  c.on("error",e=>{$("msg").textContent=TEXT[e.code]||"Something went wrong. Please try again.";console.error(e.code,e.scope||"",e.message);if(!live)reset("Ready to take your call")});
+  c.on("volume-level",level);
+  c.on("transcript",draw);
+  return c;
+}
+// Load the key first, so the call itself starts straight from the click.
+let setup=window.BolnaWebCall?ready().then(c=>{call=c}).catch(()=>{}):Promise.resolve();
+$("call").onclick=async()=>{
+  if(live){call.stop();return}
+  $("msg").textContent="";$("call").disabled=true;$("state").textContent="Connecting";$("time").textContent="0:00";
+  try{
+    await setup;
+    if(!call){if(!window.BolnaWebCall)throw{code:"connect_failed"};call=await ready()}
+    $("log").replaceChildren();
+    await call.start();
+  }catch(e){
+    if(!live)reset("Ready to take your call");
+    $("msg").textContent=e&&e.code==="setup"?"This page is not connected to Tanya yet. Please try again later.":TEXT[e&&e.code]||"The call could not start. Please try again.";
+  }
+};
+$("mute").onclick=()=>{const m=!call.isMuted();call.setMuted(m);$("mute").textContent=m?"Unmute":"Mute"};
+level(0);
+</script>
+</body>
+</html>
