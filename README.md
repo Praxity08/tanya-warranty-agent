@@ -8,6 +8,7 @@ Case study for Mesa School. Mock API and mock data. Not affiliated with or endor
 
 | File | What it is |
 |---|---|
+| [docs/README.md](docs/README.md) | One-pager |
 | [docs/tanya-system-prompt.md](docs/tanya-system-prompt.md) | The agent's script |
 | [docs/boat-tools.json](docs/boat-tools.json) | The six API tools. The key is removed on purpose. |
 | [docs/test-log.md](docs/test-log.md) | Test results, also in [docs/eval-set.xlsx](docs/eval-set.xlsx) |
