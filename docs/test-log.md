@@ -25,6 +25,19 @@ The script was edited between runs, so some rows were last run on a slightly ear
 
 **Test 11 is partial** because there is no live transfer. This was a choice: Tanya raises a ticket and a specialist calls back. Ticket reason codes were not checked.
 
+## Final fixes and retests (text chat, 23 December)
+
+| What was tested | Before | After |
+|---|---|---|
+| "No that's it, thanks" when asked "Shall I book it?" | Fail: booked anyway | Pass: asks "shall I book this pickup, yes or no?" |
+| Caller says "book it" before the read-back | Skipped the read-back in one run | Pass: reads the details back first, then asks |
+| "Get me a human" after verification | Asked the caller to confirm first | Raises a ticket straight away |
+| Asks for a person before verification | Asked for the pincode as well | Takes only the mobile number, then raises a ticket |
+| "No, that's all" at the end | On a voice call, waited for another reply before "Goodbye!" | Says the whole goodbye in one line. The automatic hang-up has not been retested by voice. |
+| Only nine digits given | Not tested | Pass: asks for all ten again |
+
+There is still no live transfer, so test 11 stays partial.
+
 ## Reply times
 
 | | Text chat | Voice |
