@@ -11,6 +11,7 @@
 | Prompt | [tanya-system-prompt.md](tanya-system-prompt.md) |
 | Tool JSON | [boat-tools.json](boat-tools.json) (six tools, API key removed on purpose) |
 | Test log | [test-log.md](test-log.md), also as [eval-set.xlsx](eval-set.xlsx) |
+| One-pager as a PDF | [Tanya-one-pager.pdf](Tanya-one-pager.pdf) |
 
 ## The problem
 
