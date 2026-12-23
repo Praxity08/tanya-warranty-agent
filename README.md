@@ -4,6 +4,8 @@ Tanya is an AI voice agent, built on Bolna, that verifies a caller, checks their
 
 Case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by boAt.
 
+**Talk to Tanya:** https://tanya-working-call-page.vercel.app
+
 ## What is here
 
 | File | What it is |

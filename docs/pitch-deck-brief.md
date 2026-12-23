@@ -45,7 +45,7 @@
 
 ## Slide 4: Live demo
 - **Headline:** Hear Tanya replace a pair of Airdopes
-- **Live link:** [ADD: final page link, once it is working]
+- **Live link:** https://tanya-working-call-page.vercel.app
 - **Recording:** [ADD: 60-second recording of one full call]
 - **Try it yourself:** mobile 9200000301, pincode 560102. Say "My Airdopes have no sound."
 - **What you will hear:** details confirmed, warranty checked, slot chosen, and replacement number R P L 6 4 0 0

@@ -4,6 +4,8 @@
 
 **A faulty boAt product, replaced in one call.** Tanya is an AI voice agent who verifies the caller, checks the warranty and books a replacement pickup. When she cannot solve something, she raises a ticket and a specialist calls back.
 
+**Talk to Tanya:** https://tanya-working-call-page.vercel.app
+
 ## Files
 
 | What | File |
