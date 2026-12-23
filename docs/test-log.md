@@ -33,7 +33,7 @@ The script was edited between runs, so some rows were last run on a slightly ear
 | Caller says "book it" before the read-back | Skipped the read-back in one run | Pass: reads the details back first, then asks |
 | "Get me a human" after verification | Asked the caller to confirm first | Raises a ticket straight away |
 | Asks for a person before verification | Asked for the pincode as well | Takes only the mobile number, then raises a ticket |
-| "No, that's all" at the end | On a voice call, waited for another reply before "Goodbye!" | Says the whole goodbye in one line. The automatic hang-up has not been retested by voice. |
+| Caller says they are done | On a 17:39 voice call, said goodbye but did not hang up | Says the whole goodbye once and ends the chat, in 4 out of 4 runs. Not yet retested by voice. |
 | Only nine digits given | Not tested | Pass: asks for all ten again |
 
 There is still no live transfer, so test 11 stays partial.
